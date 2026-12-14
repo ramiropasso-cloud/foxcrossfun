@@ -103,7 +103,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 @media(max-width:760px){#top{align-items:end;padding-bottom:96px}#top .wrap{grid-template-columns:1fr}.lines{left:auto;right:6%;bottom:52%}.hero-t p{font-size:16px}}
 </style>
 <header id="top" data-hp>
-  <video class="bgv" id="bgv" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="Video del box: Romi y alumnos entrenando"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video>
+  <video class="bgv" id="bgv" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="Video del box: Romi y alumnos entrenando"><source src="media/hero-movil.mp4" type="video/mp4" media="(max-width:760px) and (orientation:portrait)"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video>
   <div class="lines"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="hero-t">
@@ -350,6 +350,8 @@ const shopEl=document.getElementById('tienda');
 function showText(){hero.classList.add('txt')}
 function showShop(){shopEl.classList.remove('wait')}
 const vid=document.getElementById('bgv');
+// en el celular, si el navegador frena el autoplay (ahorro de batería), arranca al primer toque
+addEventListener('touchstart',()=>{if(vid.paused&&!document.body.classList.contains('shop-mode'))vid.play().catch(()=>{})},{passive:true});
 function finish(){if(done)return;done=true;intro.classList.add('out');hero.classList.add('go');try{vid.currentTime=0;vid.play().catch(()=>{})}catch(e){}setTimeout(showText,500)}
 let seen=location.hash==='#tienda';
 if(reduce||seen){intro.style.display='none';hero.classList.add('go','txt');done=true}
